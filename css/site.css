@@ -64,9 +64,12 @@ a[logo]::after {
   background: var(--accent);
 }
 
-body[dark] button[theme] icon[dark],
-body:not([dark]) button[theme] icon[light] {
-  display: none;
+button[theme] icon {
+  --icon: var(--icon-dark);
+}
+
+body[dark] button[theme] icon {
+  --icon: var(--icon-light);
 }
 
 site-page {
