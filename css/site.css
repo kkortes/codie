@@ -29,6 +29,11 @@ site-header nav {
   gap: calc(var(--unit) * 1);
 }
 
+site-header nav a {
+  padding: calc(var(--unit) * 1) calc(var(--unit) * 3);
+  border-radius: var(--radius);
+}
+
 site-header crow {
   margin-left: auto;
 }
@@ -37,8 +42,6 @@ a[logo] {
   font-family: var(--font-mono);
   font-size: 20px;
   font-weight: 700;
-  color: var(--foreground);
-  text-decoration: none;
 }
 
 a[logo]::before {
@@ -59,7 +62,6 @@ a[logo]::after {
     [data-page='api'] [href='/api']
   ) {
   background: var(--accent);
-  color: var(--accent-foreground);
 }
 
 body[dark] button[theme] icon[dark],
@@ -175,9 +177,6 @@ a[mode] {
   padding: calc(var(--unit) * 6);
   border-radius: var(--radius);
   box-shadow: inset 0 0 0 1px var(--border);
-  color: var(--foreground);
-  text-decoration: none;
-  transition: box-shadow 150ms ease-out;
 }
 
 a[mode]:hover {
