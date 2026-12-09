@@ -1,0 +1,19 @@
+<site-header data-page="@[page.name]">
+  <a href="/" logo>codie</a>
+  <nav>
+    <a href="/preview" tertiary sm>Preview</a>
+    <a href="/highlight" tertiary sm>Highlight</a>
+    <a href="/editor" tertiary sm>Editor</a>
+    <a href="/diff" tertiary sm>Diff</a>
+    <a href="/api" tertiary sm>API</a>
+  </nav>
+  <crow right g-2>
+    <button tertiary sm theme onclick="document.body.toggleAttribute('dark')" aria-label="Toggle theme">
+      <icon light></icon>
+      <icon dark></icon>
+    </button>
+    <a href="https://github.com/kkortes/ape-egg/tree/main/packages/codie" target="_blank" rel="noopener" tertiary sm aria-label="Source on GitHub">
+      <icon logo-github></icon>
+    </a>
+  </crow>
+</site-header>

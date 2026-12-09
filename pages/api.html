@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Codie · API</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/node_modules/@ape-egg/vibe/vibe.css" />
+    <link rel="stylesheet" href="/node_modules/@ape-egg/codie/codie.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script type="module">
+      import '/js/site.js';
+    </script>
+  </head>
+
+  <body stylecheat dark vibe-fouc>
+    <component src="/components/Header.html"></component>
+
+    <site-page>
+      <page-head>
+        <h1>API</h1>
+        <p lead>Everything codie takes and gives back, on one page.</p>
+      </page-head>
+
+      <site-section>
+        <section-head>
+          <h2>codie(target?)</h2>
+          <p>Turns one element into a codie instance and returns it, or <code>null</code> when there is no element or it has <code>dehydrate</code>.</p>
+        </section-head>
+        <table>
+          <thead><tr><th>Argument</th><th>Means</th></tr></thead>
+          <tbody>
+            <tr><td><i>none</i></td><td>The first <code>&lt;codie&gt;</code> or <code>[codie]</code> in the document</td></tr>
+            <tr><td><code>string</code></td><td>A selector, such as <code>'codie'</code>, <code>'[codie]'</code> or <code>'#example'</code></td></tr>
+            <tr><td><code>Element</code></td><td>The element itself</td></tr>
+            <tr><td><code>object</code></td><td>A config: <code>el</code>, <code>editable</code>, <code>numberedRows</code>, <code>foldable</code>, <code>diff</code> and <code>before</code></td></tr>
+          </tbody>
+        </table>
+      </site-section>
+
+      <site-section>
+        <section-head>
+          <h2>Instance</h2>
+          <p>Every property can be read and set at any time. Setting one redraws the block.</p>
+        </section-head>
+        <table>
+          <thead><tr><th>Property</th><th>Type</th><th>Does</th></tr></thead>
+          <tbody>
+            <tr><td><code>code</code></td><td><code>string</code></td><td>The code. Setting it redraws the block and the editor's text</td></tr>
+            <tr><td><code>editable</code></td><td><code>boolean</code></td><td>Lays an editing textarea over the code</td></tr>
+            <tr><td><code>numberedRows</code></td><td><code>boolean</code></td><td>Shows line numbers</td></tr>
+            <tr><td><code>diff</code></td><td><code>boolean</code></td><td>Draws <code>before</code> compared with <code>code</code></td></tr>
+            <tr><td><code>before</code></td><td><code>string</code></td><td>The text the diff compares against</td></tr>
+            <tr><td><code>language</code></td><td><code>string</code></td><td>The language to draw in. Set <code>code</code> afterwards to redraw</td></tr>
+            <tr><td><code>foldable</code></td><td><code>boolean</code></td><td>Folds blocks of code. Experimental</td></tr>
+            <tr><td><code>onEdit</code></td><td><code>({ formatted, raw }) =&gt; void</code></td><td>Called on every edit, and once when set</td></tr>
+            <tr><td><code>onError</code></td><td><code>({ message }) =&gt; void</code></td><td>Called when <code>onEdit</code> throws</td></tr>
+            <tr><td><code>el</code></td><td><code>Element</code></td><td>The code block element</td></tr>
+          </tbody>
+        </table>
+      </site-section>
+
+      <site-section>
+        <section-head>
+          <h2>Attributes</h2>
+          <p>Written by you on <code>&lt;codie&gt;</code> or on any element carrying <code>codie</code>.</p>
+        </section-head>
+        <table>
+          <thead><tr><th>Attribute</th><th>Does</th></tr></thead>
+          <tbody>
+            <tr><td><code>codie</code></td><td>Makes an element other than <code>&lt;codie&gt;</code> a code block, a <code>&lt;template&gt;</code> above all</td></tr>
+            <tr><td><code>highlight-html</code></td><td>Pins HTML, with its <code>&lt;script&gt;</code>, <code>&lt;style&gt;</code> and <code>on*</code> handlers</td></tr>
+            <tr><td><code>highlight-css</code></td><td>Pins CSS</td></tr>
+            <tr><td><code>highlight-js</code></td><td>Pins JavaScript</td></tr>
+            <tr><td><code>highlight-json</code></td><td>Pins JSON</td></tr>
+            <tr><td><code>dark</code></td><td>Dark theme, on the block or any element around it</td></tr>
+            <tr><td><code>dehydrate</code></td><td><code>codie()</code> leaves the element alone</td></tr>
+          </tbody>
+        </table>
+        <p>Codie sets these itself to mirror the instance. Style against them, but let codie own them:</p>
+        <table>
+          <thead><tr><th>Attribute</th><th>Present while</th></tr></thead>
+          <tbody>
+            <tr><td><code>editable</code></td><td><code>editable</code> is on</td></tr>
+            <tr><td><code>numbered</code></td><td><code>numberedRows</code> is on</td></tr>
+            <tr><td><code>diff</code></td><td><code>diff</code> is on</td></tr>
+            <tr><td><code>foldable</code></td><td><code>foldable</code> is on</td></tr>
+          </tbody>
+        </table>
+      </site-section>
+
+      <site-section id="theme">
+        <section-head>
+          <h2>Custom properties</h2>
+          <p>
+            Set on a parent, these fit codie into your layout: <code>--unit</code> (4px) for spacing, where a line is 6
+            units high and the padding 4, and <code>--font-mono</code> for the font. Set on the block, the
+            <code>--codie-*</code> colours make your own theme.
+          </p>
+        </section-head>
+        <codie highlight-css>
+          codie, [codie] {
+            --codie-bg: #15181d;
+            --codie-text: #dfe6f0;
+            --codie-caret: #fff;
+            --codie-selection: oklch(0.5 0.1 250 / 0.4);
+
+            /* HTML */
+            --codie-tag: #569cd6;
+            --codie-attr-name: #9cdcfe;
+            --codie-attr-value: #ce9178;
+            --codie-punct: #8a94a6;
+            --codie-comment: #6a9955;
+
+            /* CSS */
+            --codie-css-selector: #d7ba7d;
+            --codie-css-property: #9cdcfe;
+            --codie-css-value: #ce9178;
+
+            /* JavaScript */
+            --codie-js-keyword: #569cd6;
+            --codie-js-import: #c586c0;
+            --codie-js-string: #ce9178;
+            --codie-js-function: #dcdcaa;
+            --codie-js-number: #b5cea8;
+            --codie-js-ident: #9cdcfe;
+
+            /* JSON */
+            --codie-json-key: #9cdcfe;
+            --codie-json-string: #ce9178;
+            --codie-json-number: #b5cea8;
+            --codie-json-boolean: #569cd6;
+            --codie-json-null: #569cd6;
+
+            /* Markdown, and Vibe's bindings in HTML */
+            --codie-md-heading: #569cd6;
+            --codie-vibe: #db2777;
+
+            /* Line numbers and diffs */
+            --codie-line-number: oklch(0.45 0.02 264);
+            --codie-line-number-active: oklch(0.75 0.02 264);
+            --codie-diff-added: #3fb950;
+            --codie-diff-removed: #f85149;
+
+            --codie-scrollbar-thumb: oklch(0.4 0.02 264);
+            --codie-scrollbar-track: var(--codie-bg);
+          }
+        </codie>
+      </site-section>
+
+      <site-section>
+        <section-head>
+          <h2>Modules</h2>
+          <p>The package root exports <code>codie</code> and a few helpers. Four more entry points stand on their own.</p>
+        </section-head>
+        <codie highlight-js>import codie, {
+  highlightHTML,
+  highlightCSS,
+  highlightJS,
+  highlightJSRaw,
+  escapeHTML,
+  unescapeHTML,
+  formatDocument,
+  normalizeInlineWhitespace,
+  ATTR,  // the attribute names codie reads and writes
+  CLASS, // the class names in codie's markup
+} from '@ape-egg/codie';
+
+import '@ape-egg/codie/codie.css';
+import { highlight, detectLanguage } from '@ape-egg/codie/highlight';
+import { diff } from '@ape-egg/codie/diff';
+import { dedent, formatDocument } from '@ape-egg/codie/format';</codie>
+        <table>
+          <thead><tr><th>Function</th><th>Returns</th></tr></thead>
+          <tbody>
+            <tr><td><code>highlight(code, language?)</code></td><td>The code as highlighted HTML, in the given or the detected language</td></tr>
+            <tr><td><code>detectLanguage(code)</code></td><td><code>'html'</code>, <code>'css'</code>, <code>'js'</code>, <code>'json'</code>, <code>'shell'</code>, <code>'python'</code> or <code>'text'</code></td></tr>
+            <tr><td><code>diff(before, after, language?, { more }?)</code></td><td>The diff rows as HTML, with folded unchanged lines when <code>more</code> is given</td></tr>
+            <tr><td><code>formatDocument(html)</code></td><td>The HTML reindented, as <kbd>Ctrl / Cmd + S</kbd> does in the editor</td></tr>
+            <tr><td><code>escapeHTML(text)</code> / <code>unescapeHTML(text)</code></td><td>The text with <code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code> and double quotes escaped, or unescaped</td></tr>
+          </tbody>
+        </table>
+      </site-section>
+    </site-page>
+
+    <component src="/components/Footer.html"></component>
+  </body>
+</html>

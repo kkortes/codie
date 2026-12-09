@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Codie · Show, highlight, edit and diff code on the web</title>
+    <meta name="description" content="Codie is a small, dependency-free code block for the web: syntax highlighting, a live editor, line numbers and diffs from one element." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/node_modules/@ape-egg/vibe/vibe.css" />
+    <link rel="stylesheet" href="/node_modules/@ape-egg/codie/codie.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script type="module">
+      import '/js/site.js';
+    </script>
+  </head>
+
+  <body stylecheat dark vibe-fouc>
+    <component src="/components/Header.html"></component>
+
+    <site-page>
+      <site-hero>
+        <h1>Show code. Highlight it. Edit it. Diff it.</h1>
+        <p lead>
+          Codie is a small code block for the web, written in plain JavaScript with no dependencies. Put code in a
+          <code>&lt;codie&gt;</code> element and it is highlighted. Set one property and it becomes an editor with line
+          numbers, or a diff against an earlier version of the same code.
+        </p>
+        <codie install>bun add @ape-egg/codie</codie>
+        <crow g-3>
+          <a href="#setup" primary>Set it up</a>
+          <a href="#playground" secondary>Try it</a>
+        </crow>
+      </site-hero>
+
+      <site-section id="playground">
+        <section-head>
+          <h2>Try it</h2>
+          <p>
+            This is one codie instance. Each switch sets one property on it while the page runs. Turn on
+            <code>editable</code> and type in it, or switch the theme at the top of the page.
+          </p>
+        </section-head>
+        <demo-controls>
+          <label><input type="checkbox" role="switch" onchange="codies.playground.editable = this.checked" /> editable</label>
+          <label><input type="checkbox" role="switch" checked onchange="codies.playground.numberedRows = this.checked" /> numberedRows</label>
+          <label><input type="checkbox" role="switch" onchange="codies.playground.diff = this.checked" /> diff</label>
+        </demo-controls>
+        <template id="playground-before">
+          const greet = (name) => `Hi, ${name}`;
+
+          export const welcome = (users) =>
+            users.map((user) => greet(user.name));
+        </template>
+        <template codie numbered id="playground" data-before="playground-before">
+          const greet = (name) => `Hello, ${name}!`;
+
+          export const welcome = (users) =>
+            users
+              .filter((user) => user.active)
+              .map((user) => greet(user.name))
+              .join('\n');
+        </template>
+        <codie highlight-js>const view = codie({ el, numberedRows: true, before });
+
+view.editable = true;
+view.numberedRows = false;
+view.diff = true; // compares `before` with the code</codie>
+      </site-section>
+
+      <site-section id="setup">
+        <section-head>
+          <h2>Set it up</h2>
+          <p>Codie is one stylesheet and one module. Install it, link the stylesheet, call <code>codie()</code>.</p>
+        </section-head>
+
+        <setup-steps>
+          <setup-step>
+            <h3><badge>1</badge> Install</h3>
+            <codie>bun add @ape-egg/codie
+# or
+npm install @ape-egg/codie</codie>
+          </setup-step>
+
+          <setup-step>
+            <h3><badge>2</badge> Link the stylesheet and import</h3>
+            <p>Served straight from <code>node_modules</code>, with no build step:</p>
+            <codie highlight-html>&lt;link rel="stylesheet" href="/node_modules/@ape-egg/codie/codie.css" /&gt;
+
+&lt;script type="module"&gt;
+  import codie from '/node_modules/@ape-egg/codie/codie.js';
+
+  codie();
+&lt;/script&gt;</codie>
+            <p>Or through a bundler such as Vite:</p>
+            <codie highlight-js>import '@ape-egg/codie/codie.css';
+import codie from '@ape-egg/codie';</codie>
+            <p>Or from a CDN, with nothing installed:</p>
+            <codie highlight-html>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ape-egg/codie@0.2/codie.css" /&gt;
+
+&lt;script type="module"&gt;
+  import codie from 'https://cdn.jsdelivr.net/npm/@ape-egg/codie@0.2/codie.js';
+&lt;/script&gt;</codie>
+          </setup-step>
+
+          <setup-step>
+            <h3><badge>3</badge> Write some code</h3>
+            <p>
+              <code>codie()</code> with no argument takes the first <code>&lt;codie&gt;</code> on the page. Write HTML in a
+              <code>&lt;template codie&gt;</code>, so the browser hands it over as text instead of rendering it.
+            </p>
+            <codie highlight-html>&lt;codie&gt;
+  const greet = (name) =&gt; `Hello, ${name}!`;
+&lt;/codie&gt;
+
+&lt;template codie&gt;
+  &lt;button onclick="alert('hi')"&gt;Say hi&lt;/button&gt;
+&lt;/template&gt;</codie>
+            <p>Several blocks on one page? Give <code>codie()</code> each element:</p>
+            <codie highlight-js>document.querySelectorAll('codie, [codie]').forEach((el) => codie(el));</codie>
+          </setup-step>
+        </setup-steps>
+      </site-section>
+
+      <site-section>
+        <section-head>
+          <h2>Four ways to use it</h2>
+          <p>One element and one instance. Each mode is a property you can change at any time.</p>
+        </section-head>
+        <mode-grid>
+          <a href="/preview" mode>
+            <h3>Preview</h3>
+            <p>Read-only code blocks, with optional line numbers, a dark and a light theme, and colours you can change.</p>
+          </a>
+          <a href="/highlight" mode>
+            <h3>Highlight</h3>
+            <p>HTML, CSS, JavaScript, JSON, shell and Python, detected from the code. YAML and Markdown when you name them.</p>
+          </a>
+          <a href="/editor" mode>
+            <h3>Editor</h3>
+            <p>A textarea over the highlighted code, with Tab indenting, format on save and an <code>onEdit</code> callback.</p>
+          </a>
+          <a href="/diff" mode>
+            <h3>Diff</h3>
+            <p>Compare a <code>before</code> text with the code, line by line, with the changed words marked.</p>
+          </a>
+        </mode-grid>
+      </site-section>
+    </site-page>
+
+    <component src="/components/Footer.html"></component>
+  </body>
+</html>

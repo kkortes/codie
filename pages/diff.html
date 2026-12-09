@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Codie · Diff</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/node_modules/@ape-egg/vibe/vibe.css" />
+    <link rel="stylesheet" href="/node_modules/@ape-egg/codie/codie.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script type="module">
+      import '/js/site.js';
+    </script>
+  </head>
+
+  <body stylecheat dark vibe-fouc>
+    <component src="/components/Header.html"></component>
+
+    <site-page>
+      <page-head>
+        <h1>Diff</h1>
+        <p lead>
+          Give codie a <code>before</code> text and turn on <code>diff</code>. It compares the two line by line, and
+          highlights both with the same highlighter as everything else.
+        </p>
+      </page-head>
+
+      <site-section>
+        <section-head>
+          <h2>Diff mode</h2>
+          <p>
+            Changed lines come in runs, each run's added lines above its removed ones. When a removed and an added line
+            keep at least half their words, codie treats them as one edited line and marks just the words that changed.
+          </p>
+        </section-head>
+        <demo-controls>
+          <label><input type="checkbox" role="switch" checked onchange="codies.diff.diff = this.checked" /> diff</label>
+          <label><input type="checkbox" role="switch" checked onchange="codies.diff.numberedRows = this.checked" /> numberedRows</label>
+          <label><input type="checkbox" role="switch" onchange="codies.diff.editable = this.checked" /> editable</label>
+        </demo-controls>
+        <template id="diff-before">
+          const settle = (steps) => steps.filter(Boolean);
+
+          export const flow = (steps) => {
+            const kept = settle(steps);
+            console.info('flow', kept.length);
+
+            return kept.map((step) => step.id);
+          };
+        </template>
+        <template codie diff numbered id="diff" data-before="diff-before">
+          const settle = (steps) => steps.filter(Boolean);
+
+          export const flow = (steps, { reverse } = {}) => {
+            const kept = settle(steps);
+            const ordered = reverse ? kept.reverse() : kept;
+
+            return ordered.map((step) => step.id);
+          };
+        </template>
+        <codie highlight-js>const view = codie({ el, diff: true, numberedRows: true, before: previous });
+
+view.code = draft;     // redraws the diff
+view.before = other;   // redraws the diff
+view.diff = false;     // back to a plain view of the same code
+view.editable = true;  // edit the new text: removed lines hide, added lines follow</codie>
+        <p>
+          With <code>numberedRows</code>, each line shows its number before and after the change. Turn on
+          <code>editable</code> above and edit the code: the diff redraws as you type.
+        </p>
+      </site-section>
+
+      <site-section>
+        <section-head>
+          <h2>Any language</h2>
+          <p>The diff uses the block's language like any other view: detected, pinned with an attribute, or set by name.</p>
+        </section-head>
+        <template id="css-before">
+          card {
+            padding: calc(var(--unit) * 4);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+          }
+        </template>
+        <template codie diff numbered data-before="css-before">
+          card {
+            padding: calc(var(--unit) * 4);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            overscroll-behavior: contain;
+          }
+        </template>
+      </site-section>
+
+      <site-section>
+        <section-head>
+          <h2>Without an instance</h2>
+          <p>
+            <code>diff(before, after, language?, { more }?)</code> from <code>@ape-egg/codie/diff</code> returns the rows as
+            HTML. Pass <code>more</code> and the unchanged lines more than three away from a change fold into a single row
+            that opens when clicked, with no script.
+          </p>
+        </section-head>
+        <codie dehydrate diff numbered><pre class="codie-layer">@[$.unsafe(folded)]</pre></codie>
+        <codie highlight-js vibe-dehydrate>import { diff } from '@ape-egg/codie/diff';
+
+el.setAttribute('diff', '');
+el.setAttribute('numbered', ''); // show each row's line numbers
+el.innerHTML = `&lt;pre class="codie-layer"&gt;${diff(before, after, 'js', { more: 'more lines' })}&lt;/pre&gt;`;</codie>
+      </site-section>
+    </site-page>
+
+    <component src="/components/Footer.html"></component>
+  </body>
+</html>

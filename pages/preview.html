@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Codie · Preview</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/node_modules/@ape-egg/vibe/vibe.css" />
+    <link rel="stylesheet" href="/node_modules/@ape-egg/codie/codie.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script type="module">
+      import '/js/site.js';
+    </script>
+  </head>
+
+  <body stylecheat dark vibe-fouc>
+    <component src="/components/Header.html"></component>
+
+    <site-page>
+      <page-head>
+        <h1>Preview</h1>
+        <p lead>Read-only code blocks. This is what <code>codie()</code> does with no options: it highlights the code and leaves it alone.</p>
+      </page-head>
+
+      <site-section>
+        <section-head>
+          <h2>The element</h2>
+          <p>
+            <code>&lt;codie&gt;</code> is the code block. Its text is the code: common indentation is removed and the
+            language is detected. The browser still parses markup inside it, so write <code>&lt;</code> as
+            <code>&amp;lt;</code> there, or use a template.
+          </p>
+        </section-head>
+        <demo-grid>
+          <codie>
+            const total = (items) =>
+              items.reduce((sum, { price, amount }) => sum + price * amount, 0);
+          </codie>
+          <codie highlight-html>&lt;codie&gt;
+  const total = (items) =&gt;
+    items.reduce((sum, { price, amount }) =&gt; sum + price * amount, 0);
+&lt;/codie&gt;</codie>
+        </demo-grid>
+      </site-section>
+
+      <site-section>
+        <section-head>
+          <h2>HTML in a template</h2>
+          <p>
+            The <code>codie</code> attribute makes any element a code block. On a <code>&lt;template&gt;</code> it lets you
+            write HTML as it is: the browser keeps the template's content as text and never renders it.
+          </p>
+        </section-head>
+        <demo-grid>
+          <template codie>
+            <form-row>
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="you@example.com" required>
+              <button type="submit">Subscribe</button>
+            </form-row>
+          </template>
+          <codie highlight-html>&lt;template codie&gt;
+  &lt;form-row&gt;
+    &lt;label for="email"&gt;Email&lt;/label&gt;
+    &lt;input id="email" type="email" placeholder="you@example.com" required&gt;
+    &lt;button type="submit"&gt;Subscribe&lt;/button&gt;
+  &lt;/form-row&gt;
+&lt;/template&gt;</codie>
+        </demo-grid>
+      </site-section>
+
+      <site-section>
+        <section-head>
+          <h2>Calling codie()</h2>
+          <p>Each call turns one element into a codie instance and returns it. Pass a selector, an element or a config object.</p>
+        </section-head>
+        <codie highlight-js>import codie from '@ape-egg/codie';
+
+codie();                    // the first &lt;codie&gt; or [codie] on the page
+codie('#example');          // a selector
+codie(element);             // an element
+codie({                     // a config object
+  el: element,              // defaults to the first &lt;codie&gt; or [codie]
+  numberedRows: true,
+  editable: false,
+  diff: false,
+  before: '',
+});</codie>
+      </site-section>
+
+      <site-section>
+        <section-head>
+          <h2>Line numbers</h2>
+          <p>
+            <code>numberedRows</code> adds a column of line numbers. Pass it in the config, or set it on the instance
+            whenever you like.
+          </p>
+        </section-head>
+        <demo-controls>
+          <label><input type="checkbox" role="switch" checked onchange="codies.numbered.numberedRows = this.checked" /> numberedRows</label>
+        </demo-controls>
+        <demo-grid>
+          <template codie numbered id="numbered">
+            body {
+              display: grid;
+              grid-template-columns: 240px 1fr;
+              min-height: 100dvh;
+              margin: 0;
+            }
+          </template>
+          <codie highlight-js>const view = codie({ el, numberedRows: true });
+
+view.numberedRows = false;</codie>
+        </demo-grid>
+      </site-section>
+
+      <site-section>
+        <section-head>
+          <h2>Changing the code</h2>
+          <p>Set <code>code</code> and the block redraws: highlighting, line numbers and the editor's text all follow.</p>
+        </section-head>
+        <demo-controls>
+          <button secondary sm onclick="codies.swap.code = 'SELECT name, email\nFROM users\nWHERE active = true;'">Plain text</button>
+          <button secondary sm onclick="codies.swap.code = '{\n  &quot;name&quot;: &quot;@ape-egg/codie&quot;,\n  &quot;type&quot;: &quot;module&quot;\n}'">JSON</button>
+          <button secondary sm onclick="codies.swap.code = 'bun add @ape-egg/codie\nbunx vite --port 3000'">Shell</button>
+        </demo-controls>
+        <demo-grid>
+          <codie numbered id="swap">console.info('Press a button to load other code');</codie>
+          <codie highlight-js>view.code = '{ "name": "@ape-egg/codie" }';
+
+view.code; // the current code, as plain text</codie>
+        </demo-grid>
+      </site-section>
+
+      <site-section>
+        <section-head>
+          <h2>Dark and light</h2>
+          <p>
+            Codie is light by default. A <code>dark</code> attribute, on the block or on any element around it, makes it
+            dark. This site sets <code>dark</code> on <code>&lt;body&gt;</code>: switch the theme at the top of the page to
+            see every block follow.
+          </p>
+        </section-head>
+        <codie highlight-html>&lt;body dark&gt;           &lt;!-- every block inside is dark --&gt;
+&lt;codie dark&gt;...&lt;/codie&gt; &lt;!-- only this block --&gt;</codie>
+      </site-section>
+
+      <site-section>
+        <section-head>
+          <h2>Your own colours</h2>
+          <p>
+            Every colour is a <code>--codie-*</code> custom property. Set them on the block to make a palette of your
+            own. The full list is in the <a href="/api#theme" primary>API reference</a>.
+          </p>
+        </section-head>
+        <demo-grid>
+          <template codie palette>
+            [palette] {
+              --codie-bg: #1f1630;
+              --codie-text: #f3e8ff;
+              --codie-css-selector: #f0abfc;
+              --codie-css-property: #67e8f9;
+              --codie-css-value: #fde68a;
+            }
+          </template>
+          <codie highlight-html>&lt;template codie palette&gt;...&lt;/template&gt;
+
+&lt;style&gt;
+  codie[palette], [codie][palette] {
+    --codie-bg: #1f1630;
+    --codie-css-selector: #f0abfc;
+  }
+&lt;/style&gt;</codie>
+        </demo-grid>
+      </site-section>
+
+      <site-section>
+        <section-head>
+          <h2>Size and font</h2>
+          <p>
+            Codie measures its padding in <code>--unit</code> (4px unless a parent sets it) and draws in
+            <code>--font-mono</code>. Set either on a parent to fit codie into your layout.
+          </p>
+        </section-head>
+        <demo-grid>
+          <codie roomy>
+            const roomy = { unit: '6px', font: 'Courier New' };
+          </codie>
+          <codie highlight-css>
+            article {
+              --unit: 6px;
+              --font-mono: 'Courier New', monospace;
+            }
+          </codie>
+        </demo-grid>
+      </site-section>
+
+      <site-section>
+        <section-head>
+          <h2>Leave a block alone</h2>
+          <p>
+            <code>codie()</code> skips an element with a <code>dehydrate</code> attribute and returns <code>null</code>,
+            so its markup stays exactly as you wrote it.
+          </p>
+        </section-head>
+        <codie highlight-html>&lt;codie dehydrate&gt;Shown as written, never highlighted&lt;/codie&gt;</codie>
+      </site-section>
+    </site-page>
+
+    <component src="/components/Footer.html"></component>
+  </body>
+</html>

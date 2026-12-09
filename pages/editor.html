@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Codie · Editor</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/node_modules/@ape-egg/vibe/vibe.css" />
+    <link rel="stylesheet" href="/node_modules/@ape-egg/codie/codie.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script type="module">
+      import '/js/site.js';
+    </script>
+  </head>
+
+  <body stylecheat dark vibe-fouc>
+    <component src="/components/Header.html"></component>
+
+    <site-page>
+      <page-head>
+        <h1>Editor</h1>
+        <p lead>
+          With <code>editable</code> on, codie lays a transparent textarea over the highlighted code. You type into a
+          real textarea, so selection, undo and copy and paste work as usual, and the colours follow every key.
+        </p>
+      </page-head>
+
+      <site-section>
+        <section-head>
+          <h2>Make it editable</h2>
+          <p>Pass <code>editable</code> in the config, or set it on the instance to switch between reading and editing.</p>
+        </section-head>
+        <demo-controls>
+          <label><input type="checkbox" role="switch" checked onchange="codies.editable.editable = this.checked" /> editable</label>
+          <label><input type="checkbox" role="switch" checked onchange="codies.editable.numberedRows = this.checked" /> numberedRows</label>
+        </demo-controls>
+        <demo-grid>
+          <template codie editable numbered id="editable">
+            const todos = [
+              { title: 'Write the docs', done: true },
+              { title: 'Ship it', done: false },
+            ];
+
+            const open = todos.filter((todo) => !todo.done);
+          </template>
+          <codie highlight-js>const editor = codie({ el, editable: true, numberedRows: true });
+
+editor.editable = false; // read-only again
+editor.code;             // what is in the editor now</codie>
+        </demo-grid>
+      </site-section>
+
+      <site-section>
+        <section-head>
+          <h2>Keys</h2>
+          <p>Try them in the editor above.</p>
+        </section-head>
+        <key-list>
+          <kbd>Tab</kbd><span>Inserts two spaces, or indents every selected line</span>
+          <kbd>Shift + Tab</kbd><span>Outdents the current or selected lines</span>
+          <kbd>Ctrl / Cmd + S</kbd><span>Reformats the code as HTML and keeps the cursor on its line</span>
+        </key-list>
+      </site-section>
+
+      <site-section>
+        <section-head>
+          <h2>Live preview with onEdit</h2>
+          <p>
+            <code>onEdit</code> is called on every change, and once as soon as you set it. It gets the code twice:
+            <code>raw</code> as typed, and <code>formatted</code>, tidied up for putting on the page. Edit the HTML and
+            the preview beside it follows.
+          </p>
+        </section-head>
+        <demo-grid>
+          <template codie editable numbered data-output="preview">
+            <h3>Hello from the editor</h3>
+            <p>Change this text, or add a <mark>new element</mark>.</p>
+            <button primary onclick="this.textContent = 'Clicked'">Click me</button>
+          </template>
+          <output id="preview" typography></output>
+        </demo-grid>
+        <codie highlight-js>const editor = codie({ el, editable: true });
+const output = document.querySelector('output');
+
+editor.onEdit = ({ formatted, raw }) =&gt; (output.innerHTML = formatted);
+editor.onError = ({ message }) =&gt; console.info('onEdit failed:', message);</codie>
+        <p>If <code>onEdit</code> throws, codie calls <code>onError</code> with the error's <code>message</code> instead of breaking the editor.</p>
+      </site-section>
+
+      <site-section>
+        <section-head>
+          <h2>With Vibe</h2>
+          <p>
+            Codie is built to sit next to <a href="https://vibe.korte.kim" target="_blank" rel="noopener" primary>Vibe</a>:
+            write the edits into state and let a binding draw them.
+          </p>
+        </section-head>
+        <demo-grid>
+          <codie highlight-js>import vibe from '@ape-egg/vibe';
+import codie from '@ape-egg/codie';
+
+window.$ = vibe({ output: '' });
+
+const editor = codie('template[codie]');
+editor.editable = true;
+editor.onEdit = ({ formatted }) =&gt; ($.output = formatted);</codie>
+          <codie highlight-html vibe-dehydrate>&lt;template codie&gt;
+  &lt;p&gt;Edit me!&lt;/p&gt;
+&lt;/template&gt;
+
+&lt;output&gt;@[$.unsafe(output)]&lt;/output&gt;</codie>
+        </demo-grid>
+      </site-section>
+    </site-page>
+
+    <component src="/components/Footer.html"></component>
+  </body>
+</html>

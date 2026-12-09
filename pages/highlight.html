@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Codie · Highlight</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/node_modules/@ape-egg/vibe/vibe.css" />
+    <link rel="stylesheet" href="/node_modules/@ape-egg/codie/codie.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script type="module">
+      import '/js/site.js';
+    </script>
+  </head>
+
+  <body stylecheat dark vibe-fouc>
+    <component src="/components/Header.html"></component>
+
+    <site-page>
+      <page-head>
+        <h1>Highlight</h1>
+        <p lead>
+          Codie reads the code and picks the language itself. HTML, CSS, JavaScript, JSON, shell and Python are detected.
+          YAML and Markdown are drawn when you name them. Anything else is shown as plain, escaped text.
+        </p>
+      </page-head>
+
+      <site-section>
+        <section-head>
+          <h2>Detected</h2>
+          <p>None of these blocks names a language.</p>
+        </section-head>
+        <language-grid>
+          <language-sample>
+            <badge secondary>HTML</badge>
+            <template codie>
+              <nav aria-label="Main">
+                <!-- The current page is marked for screen readers -->
+                <a href="/" aria-current="page">Home</a>
+                <a href="/docs">Docs</a>
+              </nav>
+            </template>
+          </language-sample>
+          <language-sample>
+            <badge secondary>CSS</badge>
+            <template codie>
+              nav a[aria-current] {
+                color: oklch(0.7 0.15 250);
+                text-decoration: underline 2px;
+              }
+            </template>
+          </language-sample>
+          <language-sample>
+            <badge secondary>JavaScript</badge>
+            <template codie>
+              import { readFile } from 'node:fs/promises';
+
+              // Count the words in a file
+              export const words = async (path) =>
+                (await readFile(path, 'utf8')).split(/\s+/).filter(Boolean).length;
+            </template>
+          </language-sample>
+          <language-sample>
+            <badge secondary>JSON</badge>
+            <template codie>
+              {
+                "name": "my-site",
+                "private": true,
+                "version": 2,
+                "main": null
+              }
+            </template>
+          </language-sample>
+          <language-sample>
+            <badge secondary>Shell</badge>
+            <template codie>
+              export PORT=3000
+              bun install && bunx vite --port $PORT
+              ls dist | grep ".html" > pages.txt
+            </template>
+          </language-sample>
+          <language-sample>
+            <badge secondary>Python</badge>
+            <template codie>
+              from pathlib import Path
+
+              def words(path):
+                  # Count the words in a file
+                  return len(Path(path).read_text().split())
+            </template>
+          </language-sample>
+        </language-grid>
+      </site-section>
+
+      <site-section>
+        <section-head>
+          <h2>Named</h2>
+          <p>
+            YAML and Markdown are never guessed. Set <code>language</code> on the instance, then set <code>code</code> again
+            to redraw. In Markdown, fenced blocks are drawn in their own language.
+          </p>
+        </section-head>
+        <language-grid>
+          <language-sample>
+            <badge secondary>YAML</badge>
+            <template codie data-language="yaml">
+              name: deploy
+              on:
+                push:
+                  branches: [main]
+              jobs:
+                build:
+                  runs-on: ubuntu-latest # the cheapest runner
+            </template>
+          </language-sample>
+          <language-sample>
+            <badge secondary>Markdown</badge>
+            <template codie data-language="md">
+              # Codie
+
+              A **small** code block for the *web*.
+
+              ```js
+              codie('#example').editable = true;
+              ```
+            </template>
+          </language-sample>
+        </language-grid>
+        <codie highlight-js>const view = codie(el);
+
+view.language = 'yaml';
+view.code = view.code; // redraw in the new language</codie>
+      </site-section>
+
+      <site-section>
+        <section-head>
+          <h2>Pinned</h2>
+          <p>
+            When detection guesses wrong, pin the language with an attribute. A pinned block keeps its language whatever
+            you type into it.
+          </p>
+        </section-head>
+        <codie highlight-html>&lt;template codie highlight-html&gt;...&lt;/template&gt; &lt;!-- with its &lt;script&gt;, &lt;style&gt; and on* handlers --&gt;
+&lt;codie highlight-css&gt;...&lt;/codie&gt;           &lt;!-- stylesheets, or bare declarations --&gt;
+&lt;codie highlight-js&gt;...&lt;/codie&gt;
+&lt;codie highlight-json&gt;...&lt;/codie&gt;</codie>
+        <p>
+          <code>language</code> takes any of <code>html</code>, <code>css</code>, <code>js</code>, <code>json</code>,
+          <code>python</code>, <code>shell</code>, <code>yaml</code>, <code>yml</code>, <code>markdown</code>,
+          <code>md</code> and <code>text</code>. A language codie has no highlighter for, such as <code>toml</code>, is
+          drawn as plain text.
+        </p>
+        <demo-grid>
+          <template codie highlight-html>
+            <style>
+              button:hover { scale: 1.05; }
+            </style>
+            <button onclick="this.textContent = 'Saved'">Save</button>
+            <script>
+              const saved = localStorage.getItem('saved');
+            </script>
+          </template>
+          <template codie highlight-css>
+            color: var(--codie-text);
+            padding: calc(var(--unit) * 4);
+          </template>
+        </demo-grid>
+      </site-section>
+
+      <site-section>
+        <section-head>
+          <h2>Without an instance</h2>
+          <p>
+            <code>highlight(code, language?)</code> returns the highlighted code as HTML. Put it in a
+            <code>pre.codie-layer</code> inside an element codie's stylesheet knows, and you have a code block with no
+            instance at all. Below, Vibe redraws it on every key you press.
+          </p>
+        </section-head>
+        <input type="text" value="@[line]" oninput="$.line = this.value" spellcheck="false" aria-label="Code to highlight" />
+        <codie dehydrate><pre class="codie-layer">@[$.unsafe(highlight(line, 'js'))]</pre></codie>
+        <codie highlight-js>import { highlight } from '@ape-egg/codie/highlight';
+
+el.innerHTML = `&lt;pre class="codie-layer"&gt;${highlight(code, 'js')}&lt;/pre&gt;`;</codie>
+      </site-section>
+    </site-page>
+
+    <component src="/components/Footer.html"></component>
+  </body>
+</html>

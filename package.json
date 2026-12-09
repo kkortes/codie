@@ -1,0 +1,30 @@
+{
+  "name": "codie-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "\"$(git rev-parse --path-format=absolute --git-common-dir)/../../dev.sh\" 'bunx --bun vite --port $PORT --strictPort'",
+    "build": "vibe compile",
+    "postinstall": "f=\"$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)/../../ape-egg/link.js\"; [ ! -f \"$f\" ] || bun \"$f\""
+  },
+  "dependencies": {
+    "@ape-egg/codie": "^0.2.4",
+    "@ape-egg/stylechea-t": "^1.0.6",
+    "@ape-egg/vibe": "^4.3.25"
+  },
+  "devDependencies": {
+    "@ape-egg/vibe-compiler": "^4.3.28",
+    "@ape-egg/vite-plugin-vibe": "^0.5.3",
+    "vite": "^8.4.2"
+  },
+  "vibe-compiler": {
+    "source": "./",
+    "output": "./compiled",
+    "pages": "pages",
+    "root": "pages",
+    "spa": true,
+    "elementsAsIs": true,
+    "componentsAsIs": false,
+    "skipFiles": ["vite.config.js", "package.json", "bun.lock", "vercel.json", "README.md"]
+  }
+}
